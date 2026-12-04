@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ricardomejiasilva.github.io/fast-auto-repair-largo/sitemap.xml

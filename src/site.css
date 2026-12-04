@@ -91,8 +91,8 @@ mark{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 
 .t-row.total span:last-child{background:var(--yellow);padding:2px 8px}
 .t-note{margin:14px 0 0;font:500 1rem/1.45 var(--cond);color:var(--ink)}
 .t-note cite{display:block;font:600 .74rem/1 var(--mono);color:var(--muted);margin-top:10px;font-style:normal;letter-spacing:.06em;text-transform:uppercase}
-.stamp{position:absolute;z-index:2;right:-20px;top:-22px;font-size:1.05rem !important;transform:rotate(-12deg);border:3px solid var(--red);color:var(--red);font:900 .9rem/1 var(--cond);font-stretch:70%;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:3px;background:var(--card)}
-@media (max-width:920px){.ticket{justify-self:start;transform:rotate(.6deg)}.stamp{right:10px;top:auto;bottom:-26px}}
+.stamp{position:absolute;z-index:2;right:-14px;bottom:-30px;font-size:1.05rem !important;transform:rotate(-12deg);border:3px solid var(--red);color:var(--red);font:900 .9rem/1 var(--cond);font-stretch:70%;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:3px;background:var(--card)}
+@media (max-width:920px){.ticket{justify-self:start;transform:rotate(.6deg)}.stamp{right:10px}}
 
 /* quote band */
 .band{background:var(--ink);color:var(--paper);padding:92px 0}

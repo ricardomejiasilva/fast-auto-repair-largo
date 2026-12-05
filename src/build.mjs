@@ -127,14 +127,15 @@ function foot() {
       <span class="logo-txt">Fast Auto Repair</span>
       <p>Honest, independent auto repair in Largo, Florida. Serving ${SITE.areas.slice(0, -1).join(", ")} and ${SITE.areas.at(-1)}.</p>
       <p><a href="${SITE.googleUrl}" rel="noopener" target="_blank">★ ${SITE.rating} on Google · ${SITE.reviewCount} reviews</a></p>
+      <ul class="foot-nav"><li><a href="${P}/#services">Services</a></li><li><a href="${P}/reviews/">Reviews</a></li><li><a href="${P}/articles/">Car advice</a></li><li><a href="${P}/#faq">FAQ</a></li><li><a href="${P}/#visit">Hours &amp; map</a></li></ul>
     </div>
     <div>
-      <h4>Visit</h4>
+      <h2 class="label">Visit</h2>
       <p>${SITE.street}<br>${SITE.city}, ${SITE.region} ${SITE.zip}<br><a href="${SITE.phoneHref}">${SITE.phone}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a><br>Mon–Fri 8 AM – 5 PM</p>
       <p><a href="${SITE.directionsUrl}" rel="noopener" target="_blank">Open in Google Maps →</a></p>
     </div>
     <div>
-      <h4>Car advice</h4>
+      <h2 class="label">Car advice</h2>
       <ul>${ARTICLES.map((a) => `<li><a href="${P}/articles/${a.slug}/">${esc(a.short)}</a></li>`).join("")}</ul>
     </div>
     <p class="fine">© ${new Date().getFullYear()} Fast Auto Repair · ${ADDR}. Customer reviews are from Google and lightly trimmed for length.</p>
@@ -352,7 +353,7 @@ function home() {
       <p>The stuff we explain at the counter every week, written down. Read it before you spend a dollar anywhere.</p>
     </div>
     <div class="arts">
-      ${ARTICLES.map(artCard).join("")}
+      ${ARTICLES.map((a) => artCard(a)).join("")}
     </div>
   </div>
 </section>
@@ -411,10 +412,10 @@ function visit() {
 </section>`;
 }
 
-function artCard(a) {
+function artCard(a, lvl = 3) {
   return `<a class="art-card" href="${P}/articles/${a.slug}/">
     <span class="k">${esc(a.kicker)}</span>
-    <h3>${esc(a.title)}</h3>
+    <h${lvl} class="art-t">${esc(a.title)}</h${lvl}>
     <span class="meta"><span>${a.read} read</span><span>Read →</span></span>
   </a>`;
 }
@@ -473,7 +474,7 @@ function articlesIndex() {
     <h1 class="display">Straight answers from the shop floor</h1>
     <p class="lede">Guides written for Pinellas County drivers. Know what’s wrong, what it should cost, and what can wait before you walk into any shop.</p>
   </header>
-  <div class="arts" style="padding:44px 0 90px">${ARTICLES.map(artCard).join("")}</div>
+  <div class="arts" style="padding:44px 0 90px">${ARTICLES.map((a) => artCard(a, 2)).join("")}</div>
 </div>
 ` +
     foot()
@@ -487,7 +488,10 @@ function articlePage(a) {
     .replaceAll("{{CTA}}", ctaBox)
     .replaceAll("{{BASE}}", P)
     .replaceAll("{{TEL}}", SITE.phoneHref)
-    .replaceAll("{{PHONE}}", SITE.phone);
+    .replaceAll("{{PHONE}}", SITE.phone)
+    .split(/(<[^>]+>)/)
+    .map((s) => (s.startsWith("<") ? s : s.replace(/(^|[\s(—])"/g, "$1“").replace(/"/g, "”").replace(/'/g, "’")))
+    .join("");
   const url = `${SITE.base}/articles/${a.slug}/`;
   const postLd = {
     "@context": "https://schema.org",
@@ -538,7 +542,7 @@ function articlePage(a) {
         ${callBtn(SITE.phone, "article-aside")}
       </div>
       <div class="aside-more">
-        <h4>More car advice</h4>
+        <h2 class="label">More car advice</h2>
         <ul>${others.map((o) => `<li><a href="${P}/articles/${o.slug}/">${esc(o.title)}</a></li>`).join("")}</ul>
       </div>
     </aside>

@@ -384,7 +384,7 @@ function visit() {
         <p class="eyebrow">Hours &amp; directions</p>
         <h2 class="display" style="margin-top:16px">Find the shop</h2>
       </div>
-      <p>We’re a little hidden: just off Ulmerton at Lake Ave, back in the business park. Here’s exactly how to get here.</p>
+      <p>We’re a little hidden: just off Ulmerton at Lake Ave, back in the business park. Look for the yellow FA sign on Unit 3C.</p>
     </div>
     <div class="visit">
       <div class="visit-info">
@@ -402,11 +402,6 @@ function visit() {
       </div>
       <div class="map">
         ${MAP}
-        <ol class="turns">
-          <li><b>Head for the light at Ulmerton &amp; Lake Ave.</b> It’s the intersection with the railroad tracks just southwest.</li>
-          <li><b>Turn south onto Lake Ave,</b> then take the first left into the business park.</li>
-          <li><b>We’re Unit 3C in the front building.</b> Look for the yellow FA sign.</li>
-        </ol>
         <p class="map-foot">Tucked back from Ulmerton, so it’s easy to drive past. <a href="${SITE.directionsUrl}" rel="noopener" target="_blank">Open in Google Maps →</a></p>
       </div>
     </div>

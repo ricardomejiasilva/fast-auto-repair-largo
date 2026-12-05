@@ -1,31 +1,30 @@
-<svg class="findmap" viewBox="0 0 640 470" role="img" aria-labelledby="mapTitle mapDesc" xmlns="http://www.w3.org/2000/svg">
+<svg class="findmap" viewBox="0 0 640 470" preserveAspectRatio="xMidYMid meet" overflow="visible" role="img" aria-labelledby="mapTitle mapDesc" xmlns="http://www.w3.org/2000/svg">
   <title id="mapTitle">How to find Fast Auto Repair</title>
-  <desc id="mapDesc">At the traffic light where Ulmerton Road meets Lake Avenue, turn south onto Lake Avenue, then turn left into the business park. Fast Auto Repair is Unit 3C in the front building, marked with an FA sign.</desc>
+  <desc id="mapDesc">Fast Auto Repair is Unit 3C in the front building of the business park on Lake Avenue, just south of Ulmerton Road, marked with an FA sign.</desc>
   <defs>
     <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#d8d0bf" stroke-width="1.2"/></pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c8361b"/></marker>
   </defs>
-  <rect width="640" height="470" fill="#ebe5d8"/>
+  <rect x="-800" y="-600" width="2240" height="1670" fill="#ebe5d8"/>
   <!-- business park lot -->
   <path d="M300 190 H610 V430 H300 Z" fill="url(#hatch)" stroke="#bdb39f" stroke-width="1.5"/>
   <rect x="250" y="274" width="56" height="32" fill="#fbf9f4"/>
   <!-- railroad -->
-  <path d="M90 172 L300 470" stroke="#6b6b66" stroke-width="2"/>
-  <path d="M104 172 L314 470" stroke="#6b6b66" stroke-width="2"/>
-  <path d="M97 172 L307 470" stroke="#6b6b66" stroke-width="14" stroke-dasharray="2 9"/>
+  <path d="M90 172 L460 697" stroke="#6b6b66" stroke-width="2"/>
+  <path d="M104 172 L474 697" stroke="#6b6b66" stroke-width="2"/>
+  <path d="M97 172 L467 697" stroke="#6b6b66" stroke-width="14" stroke-dasharray="2 9"/>
   <text transform="translate(170 318) rotate(54.8)" class="m-lbl m-small">RAILROAD</text>
   <!-- roads -->
   <g fill="none" stroke="#16181b" stroke-linejoin="round">
-    <path d="M0 135 H640" stroke-width="54"/>
-    <path d="M230 0 V135" stroke-width="44"/>
-    <path d="M230 135 V300 L350 470" stroke-width="44"/>
+    <path d="M-800 135 H1440" stroke-width="54"/>
+    <path d="M230 -600 V135" stroke-width="44"/>
+    <path d="M230 135 V300 L510 697" stroke-width="44"/>
   </g>
   <g fill="none" stroke="#fbf9f4" stroke-linejoin="round">
-    <path d="M0 135 H640" stroke-width="50"/>
-    <path d="M230 0 V135" stroke-width="40"/>
-    <path d="M230 135 V300 L350 470" stroke-width="40"/>
+    <path d="M-800 135 H1440" stroke-width="50"/>
+    <path d="M230 -600 V135" stroke-width="40"/>
+    <path d="M230 135 V300 L510 697" stroke-width="40"/>
   </g>
-  <path d="M0 135 H205 M255 135 H640" stroke="#d8d0bf" stroke-width="2" stroke-dasharray="14 10"/>
+  <path d="M-800 135 H205 M255 135 H1440" stroke="#d8d0bf" stroke-width="2" stroke-dasharray="14 10"/>
   <text x="430" y="141" class="m-lbl">ULMERTON RD</text>
   <text transform="translate(236 92) rotate(-90)" class="m-lbl m-small">LAKE AVE</text>
   <!-- traffic light -->
@@ -39,12 +38,6 @@
   <text x="502" y="242" text-anchor="middle" class="m-fa">FA</text>
   <rect x="330" y="350" width="112" height="48" fill="#3a3d42"/>
   <rect x="468" y="350" width="112" height="48" fill="#3a3d42"/>
-  <!-- route -->
-  <path d="M40 135 H230 V290 H502 V272" fill="none" stroke="#c8361b" stroke-width="5" stroke-dasharray="11 8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- step badges -->
-  <g class="m-step"><circle cx="196" cy="104" r="15"/><text x="196" y="110">1</text></g>
-  <g class="m-step"><circle cx="200" cy="290" r="15"/><text x="200" y="296">2</text></g>
-  <g class="m-step"><circle cx="540" cy="290" r="15"/><text x="540" y="296">3</text></g>
   <!-- callout -->
   <g transform="translate(382 306)">
     <rect width="150" height="38" fill="#16181b"/>

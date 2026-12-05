@@ -129,7 +129,7 @@ function foot() {
     <div>
       <h4>Visit</h4>
       <p>${SITE.street}<br>${SITE.city}, ${SITE.region} ${SITE.zip}<br><a href="${SITE.phoneHref}">${SITE.phone}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a><br>Mon–Fri 8 AM – 5 PM</p>
-      <p><a href="${SITE.directionsUrl}" rel="noopener" target="_blank">Get directions →</a></p>
+      <p><a href="${SITE.directionsUrl}" rel="noopener" target="_blank">Open in Google Maps →</a></p>
     </div>
     <div>
       <h4>Car advice</h4>
@@ -140,7 +140,7 @@ function foot() {
 </footer>
 <nav class="callbar" aria-label="Quick contact">
   <a href="${SITE.phoneHref}" data-call="callbar">${ICON.phone} Call now</a>
-  <a href="${SITE.directionsUrl}" rel="noopener" target="_blank">${ICON.pin} Directions</a>
+  <a href="${SITE.directionsUrl}" rel="noopener" target="_blank">${ICON.pin} Google Maps</a>
 </nav>
 <script>
 (function(){
@@ -211,7 +211,7 @@ function home() {
       <p class="lede">Mark and Jesse have been fixing Pinellas County cars for years with straight answers, fair prices, and a lot of repairs done the same day. No upsells. No runaround.</p>
       <div class="cta-row">
         ${callBtn(`Call ${SITE.phone}`, "hero")}
-        <a class="btn btn-ghost" href="${SITE.directionsUrl}" rel="noopener" target="_blank">${ICON.pin} Directions</a>
+        <a class="btn btn-ghost" href="${SITE.directionsUrl}" rel="noopener" target="_blank">${ICON.pin} Google Maps</a>
       </div>
       <div class="proof">
         <span>${STARS} <b>${SITE.rating}</b> on Google · <a href="${P}/reviews/">${SITE.reviewCount} reviews</a></span>
@@ -396,7 +396,7 @@ function visit() {
         </tbody></table>
         <div class="cta-row">
           ${callBtn(SITE.phone, "visit")}
-          <a class="btn btn-ghost" href="${SITE.directionsUrl}" rel="noopener" target="_blank">${ICON.pin} Directions</a>
+          <a class="btn btn-ghost" href="${SITE.directionsUrl}" rel="noopener" target="_blank">${ICON.pin} Google Maps</a>
         </div>
         <p class="areas">Proudly serving ${SITE.areas.join(", ")} and the rest of Pinellas County. Appointments recommended. Credit &amp; debit cards accepted. Wheelchair-accessible entrance.</p>
       </div>

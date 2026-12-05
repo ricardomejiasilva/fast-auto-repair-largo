@@ -227,11 +227,12 @@ section.sec{padding:96px 0;border-bottom:1px solid var(--line)}
 /* mobile call bar */
 .callbar{display:none}
 @media (max-width:720px){
-  .callbar{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink);border-top:2px solid var(--yellow)}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink);border-top:2px solid var(--yellow)}
   .callbar a{display:flex;justify-content:center;align-items:center;gap:8px;padding:14px 10px;border-radius:var(--r);font:800 1rem/1 var(--cond);font-stretch:85%;text-transform:uppercase;text-decoration:none}
   .callbar a:first-child{background:var(--yellow);color:var(--ink)}
   .callbar a:last-child{border:1.5px solid #5b5e63;color:var(--paper)}
-  .callbar svg{width:17px;height:17px}
+  .callbar svg{width:17px;height:17px;flex:none}
+  .callbar a{white-space:nowrap}
   .top-call span{display:none}
   .top-call{padding:11px 12px}
   body{font-size:16.5px}

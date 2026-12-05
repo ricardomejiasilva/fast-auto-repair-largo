@@ -8,6 +8,7 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 const OUT = join(SRC, "..", "docs");
 const P = SITE.path; // path prefix on github pages
 const CSS = readFileSync(join(SRC, "site.css"), "utf8").replace(/\s*\n\s*/g, "").replace(/\s*([{};:,])\s*/g, "$1");
+const MAP = readFileSync(join(SRC, "map.svg"), "utf8").replace(/<!--.*?-->/g, "").replace(/\n\s*/g, "");
 const ADDR = `${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}`;
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -51,8 +52,10 @@ const businessLd = {
   paymentAccepted: "Credit Card, Debit Card",
   employee: [
     { "@type": "Person", name: "Mark", jobTitle: "Mechanic" },
-    { "@type": "Person", name: "Jesse", jobTitle: "Mechanic" },
+    { "@type": "Person", name: "Jesse Crawford", jobTitle: "Owner" },
   ],
+  founder: { "@type": "Person", name: "Jesse Crawford" },
+  email: SITE.email,
   makesOffer: SERVICES.map(([name]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
 };
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
@@ -125,7 +128,7 @@ function foot() {
     </div>
     <div>
       <h4>Visit</h4>
-      <p>${SITE.street}<br>${SITE.city}, ${SITE.region} ${SITE.zip}<br><a href="${SITE.phoneHref}">${SITE.phone}</a><br>Mon–Fri 8 AM – 5 PM</p>
+      <p>${SITE.street}<br>${SITE.city}, ${SITE.region} ${SITE.zip}<br><a href="${SITE.phoneHref}">${SITE.phone}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a><br>Mon–Fri 8 AM – 5 PM</p>
       <p><a href="${SITE.directionsUrl}" rel="noopener" target="_blank">Get directions →</a></p>
     </div>
     <div>
@@ -181,6 +184,7 @@ function home() {
     ["Can you beat my dealership quote?", "Often, yes. Independent shops usually have lower labor rates, and we look for the simplest fix that actually solves the problem. Bring your written dealer estimate and we’ll give you our honest take."],
     ["What forms of payment do you accept?", "We accept credit and debit cards."],
     ["Where are you located?", `We’re at ${ADDR}, on Ulmerton Road in Largo. It’s an easy drive from Clearwater, Seminole, Pinellas Park and Belleair Bluffs. The entrance is wheelchair accessible.`],
+    ["The shop is hard to spot. How do I find it?", "We’re tucked back from the road, so it’s easy to miss. At the traffic light where Ulmerton Rd meets Lake Ave, turn south onto Lake Ave, then take the first left into the business park. We’re Unit 3C in the front building with the yellow FA sign."],
   ];
   const faqLd = {
     "@context": "https://schema.org",
@@ -380,7 +384,7 @@ function visit() {
         <p class="eyebrow">Hours &amp; directions</p>
         <h2 class="display" style="margin-top:16px">Find the shop</h2>
       </div>
-      <p>On Ulmerton Road in Largo, a few minutes from Seminole, Clearwater and Pinellas Park.</p>
+      <p>We’re a little hidden: just off Ulmerton at Lake Ave, back in the business park. Here’s exactly how to get here.</p>
     </div>
     <div class="visit">
       <div class="visit-info">
@@ -397,8 +401,13 @@ function visit() {
         <p class="areas">Proudly serving ${SITE.areas.join(", ")} and the rest of Pinellas County. Appointments recommended. Credit &amp; debit cards accepted. Wheelchair-accessible entrance.</p>
       </div>
       <div class="map">
-        <iframe title="Map to Fast Auto Repair, ${esc(ADDR)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Fast+Auto+Repair,+9470+Ulmerton+Rd+Unit+3C,+Largo,+FL+33771&amp;z=15&amp;output=embed"></iframe>
+        ${MAP}
+        <ol class="turns">
+          <li><b>Head for the light at Ulmerton &amp; Lake Ave.</b> It’s the intersection with the railroad tracks just southwest.</li>
+          <li><b>Turn south onto Lake Ave,</b> then take the first left into the business park.</li>
+          <li><b>We’re Unit 3C in the front building.</b> Look for the yellow FA sign.</li>
+        </ol>
+        <p class="map-foot">Tucked back from Ulmerton, so it’s easy to drive past. <a href="${SITE.directionsUrl}" rel="noopener" target="_blank">Open in Google Maps →</a></p>
       </div>
     </div>
   </div>

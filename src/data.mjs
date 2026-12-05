@@ -7,6 +7,8 @@ export const SITE = {
   path: "/fast-auto-repair-largo",
   phone: "(727) 386-5377",
   phoneHref: "tel:+17273865377",
+  email: "fastautorepairlargo@outlook.com",
+  owner: "Jesse Crawford",
   street: "9470 Ulmerton Rd, Unit 3C",
   city: "Largo",
   region: "FL",

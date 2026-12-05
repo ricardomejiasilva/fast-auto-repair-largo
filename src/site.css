@@ -193,10 +193,23 @@ section.sec{padding:96px 0;border-bottom:1px solid var(--line)}
 .hours td:last-child{text-align:right}
 .hours tr.today td{font-weight:800;color:var(--ink)}
 .hours tr.today td:first-child::before{content:"▸ ";color:var(--red)}
-.map{min-height:420px;background:var(--paper-2);border-left:2px solid var(--ink);position:relative}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+.map{background:var(--paper-2);border-left:2px solid var(--ink);display:flex;flex-direction:column}
+.findmap{display:block;width:100%;height:auto;border-bottom:2px solid var(--ink)}
+.findmap .m-lbl{font:700 15px var(--mono);letter-spacing:.14em;fill:#16181b}
+.findmap .m-small{font-size:12px;fill:#6b6b66}
+.findmap .m-fa{font:900 24px var(--cond);font-stretch:62%;fill:#16181b}
+.findmap .m-step circle{fill:#c8361b;stroke:#fbf9f4;stroke-width:3}
+.findmap .m-step text{font:800 15px var(--mono);fill:#fff;text-anchor:middle}
+.findmap .m-call{font:700 10.5px var(--mono);letter-spacing:.08em;fill:#fbf9f4}
+.findmap .m-call.m-y{fill:#f5b400}
+.turns{list-style:none;counter-reset:t;margin:0;padding:22px 26px 6px;display:grid;gap:14px}
+.turns li{counter-increment:t;position:relative;padding-left:40px;font-size:.98rem;color:var(--ink-2)}
+.turns li b{color:var(--ink)}
+.turns li::before{content:counter(t);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:800 .82rem/26px var(--mono);text-align:center}
+.map-foot{margin:auto 0 0;padding:14px 26px 22px;font-size:.92rem;color:var(--muted)}
+.map-foot a{color:var(--ink);font-weight:700}
 .areas{margin-top:22px;font-size:.95rem;color:var(--ink-2)}
-@media (max-width:860px){.visit{grid-template-columns:1fr}.map{border-left:0;border-top:2px solid var(--ink);min-height:320px}.visit-info{padding:28px 22px}}
+@media (max-width:860px){.visit{grid-template-columns:1fr}.map{border-left:0;border-top:2px solid var(--ink)}.turns{padding:20px 20px 4px}.map-foot{padding:12px 20px 20px}.visit-info{padding:28px 22px}}
 
 /* final cta */
 .final{background:var(--yellow);border-bottom:2px solid var(--ink);padding:80px 0}

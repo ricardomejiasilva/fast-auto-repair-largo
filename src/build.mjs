@@ -7,7 +7,9 @@ import { SITE, REVIEWS, SERVICES, ARTICLES } from "./data.mjs";
 const SRC = dirname(fileURLToPath(import.meta.url));
 const OUT = join(SRC, "..", "docs");
 const P = SITE.path; // path prefix on github pages
-const CSS = readFileSync(join(SRC, "site.css"), "utf8").replace(/\s*\n\s*/g, "").replace(/\s*([{};:,])\s*/g, "$1");
+const RAW_CSS = readFileSync(join(SRC, "site.css"), "utf8");
+{ let d = 0; for (const ch of RAW_CSS) { d += ch === "{" ? 1 : ch === "}" ? -1 : 0; if (d < 0) break; } if (d !== 0) throw new Error("site.css has unbalanced braces"); }
+const CSS = RAW_CSS.replace(/\s*\n\s*/g, "").replace(/\s*([{};:,])\s*/g, "$1");
 const MAP = readFileSync(join(SRC, "map.svg"), "utf8").replace(/<!--.*?-->/g, "").replace(/\n\s*/g, "");
 const ADDR = `${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}`;
 
